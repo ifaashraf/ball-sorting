@@ -1,0 +1,4 @@
+__pycache__/
+build/web-cache/
+build/version.txt
+*.pyc

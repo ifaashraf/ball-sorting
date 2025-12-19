@@ -1,6 +1,6 @@
-import pygame
 import sys
 import random
+import asyncio
 from game_objects import Ball, Tube, COLORS, COLOR_KEYS
 
 # Initialize Pygame
@@ -286,7 +286,7 @@ def draw_win_screen(surface):
     surface.blit(sub, (WIDTH//2 - sub.get_width()//2, HEIGHT//2 + 20))
 
 
-def main():
+async def main():
     global screen, is_won
     clock = pygame.time.Clock()
     running = True
@@ -359,9 +359,10 @@ def main():
 
         pygame.display.flip()
         clock.tick(60)
+        await asyncio.sleep(0)
 
     pygame.quit()
     sys.exit()
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
